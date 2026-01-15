@@ -2,6 +2,17 @@ bug-free-octo-engine
 bug-free-octo-engine is a lightweight, modular framework designed to help developers build and run applications with a strong focus on code quality and reliability. It integrates testing, logging, and configuration into a single streamlined core, making it easier to catch issues early and maintain clean, stable releases.
 ​
 
+## Quiz preview
+To preview the Hospital Café Food Safety quiz locally, start a simple static server from the repository root and open `index.html` in your browser:
+
+```bash
+python -m http.server 8000
+```
+
+Then visit `http://localhost:8000/index.html`.
+
+> Tip: If double-clicking the file does not render the quiz, you likely need to serve it over HTTP rather than using a `file://` URL.
+
 Features
 Modular core – Plug in only the components you need (logging, testing hooks, config) to keep your runtime lean and maintainable.
 ​

@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Café Food Safety Training Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --success-bg: #d1fae5;
+            --error-bg: #fee2e2;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .header h1 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            opacity: 0.95;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--bg-main);
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--danger);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-height: 52px;
+            touch-action: manipulation;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-primary:disabled {
+            background: var(--text-secondary);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #059669;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            transition: width 0.4s ease;
+            border-radius: 10px;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .question-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .option {
+            background: var(--bg-main);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            min-height: 56px;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: #eff6ff;
+            font-weight: 600;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .quiz-actions {
+            display: flex;
+            gap: 16px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .quiz-actions .btn {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .results-header {
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .results-header.pass {
+            background: linear-gradient(135deg, var(--secondary) 0%, #059669 100%);
+            color: white;
+        }
+
+        .results-header.fail {
+            background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .score-display {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .staff-info {
+            background: var(--bg-main);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .staff-info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .staff-info-item:last-child {
+            border-bottom: none;
+        }
+
+        .review-question {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--text-secondary);
+        }
+
+        .review-question.correct {
+            border-left-color: var(--secondary);
+            background: var(--success-bg);
+        }
+
+        .review-question.incorrect {
+            border-left-color: var(--danger);
+            background: var(--error-bg);
+        }
+
+        .answer-label {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .answer-label.correct {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .answer-label.incorrect {
+            background: var(--danger);
+            color: white;
+        }
+
+        .privacy-notice {
+            background: #fef3c7;
+            border: 1px solid #fbbf24;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .privacy-notice strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #92400e;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .error-message {
+            background: var(--error-bg);
+            color: var(--danger);
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--danger);
+        }
+
+        .success-message {
+            background: var(--success-bg);
+            color: #065f46;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .quiz-actions {
+                flex-direction: column;
+            }
+
+            .quiz-actions .btn {
+                width: 100%;
+            }
+
+            .header {
+                padding: 20px 12px;
+            }
+        }
+
+        @media print {
+            .btn, .quiz-actions {
+                display: none;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-secondary);
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Hospital Café Food Safety Quiz</h1>
+            <p>Essential Training Assessment</p>
+        </div>
+
+        <!-- Staff Details Screen -->
+        <div id="staff-details-screen">
+            <div class="card">
+                <h2 style="margin-bottom: 24px; color: var(--primary);">Staff Information</h2>
+                <p style="margin-bottom: 24px; color: var(--text-secondary);">
+                    Please enter your details before starting the quiz. All information will be kept confidential and used for training records only.
+                </p>
+
+                <div id="staff-error" class="error-message hidden"></div>
+
+                <form id="staff-form">
+                    <div class="form-group">
+                        <label for="staff-name" class="required">Full Name</label>
+                        <input type="text" id="staff-name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="staff-id" class="required">Staff ID</label>
+                        <input type="text" id="staff-id" placeholder="Enter your staff ID" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="staff-dept">Department / Location (Optional)</label>
+                        <input type="text" id="staff-dept" placeholder="e.g., Main Kitchen, Ward 3, Café">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        Start Quiz →
+                    </button>
+                </form>
+
+                <div class="privacy-notice">
+                    <strong>🔒 Privacy Notice</strong>
+                    Your results will be securely emailed to the training administrator (raghubabbar@live.com) for record-keeping purposes. Your personal information will be handled in accordance with hospital privacy policies.
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="hidden">
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>Question <span id="current-question">1</span> of <span id="total-questions">15</span></span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div id="questions-container"></div>
+
+            <div class="quiz-actions">
+                <button id="submit-quiz" class="btn btn-primary" style="width: 100%;">
+                    Submit Quiz
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="hidden">
+            <div id="results-header" class="results-header">
+                <div id="pass-fail-badge"></div>
+                <div class="score-display" id="score-display"></div>
+                <p style="font-size: 1.2rem; opacity: 0.95;" id="score-percentage"></p>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 16px;">Staff Details</h3>
+                <div class="staff-info" id="staff-info-results"></div>
+            </div>
+
+            <div id="email-status" class="hidden"></div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 16px;">Question Review</h3>
+                <div id="review-container"></div>
+            </div>
+
+            <div class="quiz-actions">
+                <button id="download-pdf" class="btn btn-secondary">
+                    📥 Download PDF
+                </button>
+                <button id="retake-quiz" class="btn btn-outline">
+                    🔄 Retake Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================================
+        // CONFIGURATION - WEBHOOK URL
+        // ============================================================================
+        // Option A: Microsoft Power Automate HTTP Request trigger URL
+        // Option B: Your backend API endpoint (e.g., https://yourserver.com/api/submitResults)
+        const WEBHOOK_URL = 'https://defaultd212eb06a72d4a428aafcef85d855d.26.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/a13d3fd7aa1747aebd894c0a2929bc72/triggers/manual/paths/invoke?api-version=1';
+
+        // Set to false in production after configuring webhook
+        const DEMO_MODE = false;
+
+        // ============================================================================
+        // QUESTION BANK - 40+ Questions
+        // ============================================================================
+        const QUESTION_BANK = [
+            {
+                id: 1,
+                type: 'mcq',
+                question: 'What is the danger zone temperature range for food?',
+                options: ['0°C to 40°C', '5°C to 63°C', '10°C to 50°C', '8°C to 60°C'],
+                correct: 1
+            },
+            {
+                id: 2,
+                type: 'mcq',
+                question: 'How long should you wash your hands for effective hygiene?',
+                options: ['10 seconds', '15 seconds', '20 seconds', '30 seconds'],
+                correct: 2
+            },
+            {
+                id: 3,
+                type: 'mcq',
+                question: 'At what temperature should a refrigerator operate?',
+                options: ['Below 3°C', 'Below 5°C', 'Below 8°C', 'Below 10°C'],
+                correct: 1
+            },
+            {
+                id: 4,
+                type: 'mcq',
+                question: 'What is the minimum core temperature for cooked chicken?',
+                options: ['63°C', '70°C', '75°C', '80°C'],
+                correct: 2
+            },
+            {
+                id: 5,
+                type: 'tf',
+                question: 'Raw meat should be stored on the bottom shelf of the refrigerator.',
+                correct: true
+            },
+            {
+                id: 6,
+                type: 'mcq',
+                question: 'Which bacteria is commonly associated with raw poultry?',
+                options: ['E. coli', 'Salmonella', 'Listeria', 'Staphylococcus'],
+                correct: 1
+            },
+            {
+                id: 7,
+                type: 'mcq',
+                question: 'What does cross-contamination mean?',
+                options: [
+                    'Food going past its use-by date',
+                    'Transfer of harmful bacteria from one food to another',
+                    'Mixing different types of food',
+                    'Cooking food at wrong temperature'
+                ],
+                correct: 1
+            },
+            {
+                id: 8,
+                type: 'tf',
+                question: 'It is safe to reheat food more than once.',
+                correct: false
+            },
+            {
+                id: 9,
+                type: 'mcq',
+                question: 'Which color chopping board should be used for raw meat?',
+                options: ['Blue', 'Green', 'Red', 'Yellow'],
+                correct: 2
+            },
+            {
+                id: 10,
+                type: 'mcq',
+                question: 'What should you do if you cut yourself while preparing food?',
+                options: [
+                    'Continue working and wash later',
+                    'Stop, clean wound, apply waterproof plaster, report it',
+                    'Just put a regular plaster on',
+                    'Ignore if it\'s small'
+                ],
+                correct: 1
+            },
+            {
+                id: 11,
+                type: 'tf',
+                question: 'Food handlers must report symptoms of illness like diarrhea or vomiting to their supervisor.',
+                correct: true
+            },
+            {
+                id: 12,
+                type: 'mcq',
+                question: 'What is the safest way to defrost frozen food?',
+                options: [
+                    'Leave on kitchen counter overnight',
+                    'In a bowl of hot water',
+                    'In the refrigerator',
+                    'In direct sunlight'
+                ],
+                correct: 2
+            },
+            {
+                id: 13,
+                type: 'mcq',
+                question: 'How often should food contact surfaces be cleaned?',
+                options: [
+                    'Once a day',
+                    'Once a week',
+                    'Between tasks when switching foods',
+                    'Only when visibly dirty'
+                ],
+                correct: 2
+            },
+            {
+                id: 14,
+                type: 'tf',
+                question: 'It is acceptable to wear jewelry when preparing food in a hospital café.',
+                correct: false
+            },
+            {
+                id: 15,
+                type: 'mcq',
+                question: 'Which of the following is NOT a top 14 allergen?',
+                options: ['Peanuts', 'Sesame', 'Strawberries', 'Celery'],
+                correct: 2
+            },
+            {
+                id: 16,
+                type: 'mcq',
+                question: 'What does a "use-by" date mean?',
+                options: [
+                    'Food quality may decline after',
+                    'Food is unsafe to eat after',
+                    'Food should be cooked by this date',
+                    'Food tastes best before'
+                ],
+                correct: 1
+            },
+            {
+                id: 17,
+                type: 'tf',
+                question: 'Cooked rice is considered a high-risk food.',
+                correct: true
+            },
+            {
+                id: 18,
+                type: 'mcq',
+                question: 'What is the maximum time hot food should be left at room temperature?',
+                options: ['1 hour', '2 hours', '3 hours', '4 hours'],
+                correct: 1
+            },
+            {
+                id: 19,
+                type: 'mcq',
+                question: 'Which bacteria can grow in low-oxygen environments like vacuum-packed foods?',
+                options: ['Salmonella', 'Campylobacter', 'Clostridium botulinum', 'Staphylococcus aureus'],
+                correct: 2
+            },
+            {
+                id: 20,
+                type: 'tf',
+                question: 'Food handlers should tie back long hair before working with food.',
+                correct: true
+            },
+            {
+                id: 21,
+                type: 'mcq',
+                question: 'What type of waste bin should be used for food waste in a hospital setting?',
+                options: ['Blue bin', 'Black bin', 'Brown/organic bin', 'Any available bin'],
+                correct: 2
+            },
+            {
+                id: 22,
+                type: 'mcq',
+                question: 'How should cleaning chemicals be stored?',
+                options: [
+                    'Next to food items',
+                    'In a locked cupboard away from food',
+                    'Under the sink with food',
+                    'Anywhere convenient'
+                ],
+                correct: 1
+            },
+            {
+                id: 23,
+                type: 'tf',
+                question: 'Pest control is the responsibility only of the facilities department, not kitchen staff.',
+                correct: false
+            },
+            {
+                id: 24,
+                type: 'mcq',
+                question: 'What should you do if you notice signs of pest infestation?',
+                options: [
+                    'Ignore if minor',
+                    'Clean area yourself',
+                    'Report immediately to supervisor',
+                    'Wait until next inspection'
+                ],
+                correct: 2
+            },
+            {
+                id: 25,
+                type: 'mcq',
+                question: 'When serving patients with dietary restrictions, what is most important?',
+                options: [
+                    'Speed of service',
+                    'Accurate identification and proper labeling',
+                    'Presentation of food',
+                    'Temperature only'
+                ],
+                correct: 1
+            },
+            {
+                id: 26,
+                type: 'tf',
+                question: 'You should always check a patient\'s ID band before serving a special diet meal.',
+                correct: true
+            },
+            {
+                id: 27,
+                type: 'mcq',
+                question: 'What is the correct order of removing PPE after food handling?',
+                options: [
+                    'Gloves, apron, wash hands',
+                    'Apron, gloves, wash hands',
+                    'Wash hands, then remove all PPE',
+                    'Order doesn\'t matter'
+                ],
+                correct: 0
+            },
+            {
+                id: 28,
+                type: 'mcq',
+                question: 'How often should food probe thermometers be calibrated?',
+                options: ['Daily', 'Weekly', 'Monthly', 'Yearly'],
+                correct: 0
+            },
+            {
+                id: 29,
+                type: 'tf',
+                question: 'It is safe to use the same cloth for cleaning food surfaces and floors if rinsed between uses.',
+                correct: false
+            },
+            {
+                id: 30,
+                type: 'mcq',
+                question: 'What information must be on a food label for allergen purposes?',
+                options: [
+                    'Only the name of the dish',
+                    'All 14 major allergens present',
+                    'Calories only',
+                    'Price and name'
+                ],
+                correct: 1
+            },
+            {
+                id: 31,
+                type: 'mcq',
+                question: 'If a customer has an allergic reaction, what is the first step?',
+                options: [
+                    'Offer them water',
+                    'Call for medical assistance immediately',
+                    'Ask what they ate',
+                    'Wait to see if it gets worse'
+                ],
+                correct: 1
+            },
+            {
+                id: 32,
+                type: 'tf',
+                question: 'Disposable gloves eliminate the need for handwashing.',
+                correct: false
+            },
+            {
+                id: 33,
+                type: 'mcq',
+                question: 'What is the correct procedure for cleaning up a food spill?',
+                options: [
+                    'Wipe with dry cloth',
+                    'Clean immediately with appropriate cleaning materials and sanitizer',
+                    'Leave for cleaning staff',
+                    'Cover with paper towels'
+                ],
+                correct: 1
+            },
+            {
+                id: 34,
+                type: 'mcq',
+                question: 'How should leftover food from patient trays be handled?',
+                options: [
+                    'Saved for later service',
+                    'Disposed of immediately as clinical waste',
+                    'Given to staff',
+                    'Refrigerated for next meal'
+                ],
+                correct: 1
+            },
+            {
+                id: 35,
+                type: 'tf',
+                question: 'Hospital café staff should wash hands after handling cash before touching food.',
+                correct: true
+            },
+            {
+                id: 36,
+                type: 'mcq',
+                question: 'What is the main purpose of a food safety management system in hospitals?',
+                options: [
+                    'To follow regulations only',
+                    'To prevent foodborne illness and protect vulnerable patients',
+                    'To reduce costs',
+                    'To speed up service'
+                ],
+                correct: 1
+            },
+            {
+                id: 37,
+                type: 'mcq',
+                question: 'When should you NOT handle food?',
+                options: [
+                    'After washing hands',
+                    'When wearing clean uniform',
+                    'When you have symptoms of illness',
+                    'After a break'
+                ],
+                correct: 2
+            },
+            {
+                id: 38,
+                type: 'tf',
+                question: 'Food deliveries should be checked for temperature and quality before acceptance.',
+                correct: true
+            },
+            {
+                id: 39,
+                type: 'mcq',
+                question: 'What should be done with food that has been dropped on the floor?',
+                options: [
+                    'Rinse and use',
+                    'Throw away immediately',
+                    'Use if floor was clean',
+                    'Cook at higher temperature'
+                ],
+                correct: 1
+            },
+            {
+                id: 40,
+                type: 'tf',
+                question: 'Hand sanitizer can completely replace proper handwashing in food preparation.',
+                correct: false
+            },
+            {
+                id: 41,
+                type: 'mcq',
+                question: 'What is the first step in effective handwashing?',
+                options: [
+                    'Apply soap',
+                    'Wet hands with warm water',
+                    'Scrub for 20 seconds',
+                    'Dry hands'
+                ],
+                correct: 1
+            },
+            {
+                id: 42,
+                type: 'mcq',
+                question: 'How should ice machines be maintained?',
+                options: [
+                    'Clean monthly',
+                    'Never needs cleaning',
+                    'Clean and sanitize regularly according to schedule',
+                    'Only when ice tastes bad'
+                ],
+                correct: 2
+            },
+            {
+                id: 43,
+                type: 'tf',
+                question: 'Mobile phones should not be used in food preparation areas.',
+                correct: true
+            },
+            {
+                id: 44,
+                type: 'mcq',
+                question: 'What should you do if refrigeration equipment breaks down?',
+                options: [
+                    'Wait for repair',
+                    'Move food to another working unit and report immediately',
+                    'Use food quickly',
+                    'Turn temperature down on other units'
+                ],
+                correct: 1
+            },
+            {
+                id: 45,
+                type: 'tf',
+                question: 'Immunocompromised patients in hospitals are at higher risk from foodborne illness.',
+                correct: true
+            }
+        ];
+
+        // ============================================================================
+        // APPLICATION STATE
+        // ============================================================================
+        let staffData = {
+            name: '',
+            id: '',
+            department: ''
+        };
+
+        let currentQuestions = [];
+        let userAnswers = {};
+        let quizStartTime = null;
+
+        // ============================================================================
+        // UTILITY FUNCTIONS
+        // ============================================================================
+        
+        // Shuffle array using Fisher-Yates algorithm
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Select random questions from bank, avoiding recent duplicates
+        function selectRandomQuestions(count = 15) {
+            const lastUsedSet = JSON.parse(localStorage.getItem('lastQuizSet') || '[]');
+            
+            // Try to select questions not in last set
+            let availableQuestions = QUESTION_BANK.filter(q => !lastUsedSet.includes(q.id));
+            
+            // If not enough questions available, use all questions
+            if (availableQuestions.length < count) {
+                availableQuestions = [...QUESTION_BANK];
+            }
+            
+            const shuffled = shuffleArray(availableQuestions);
+            const selected = shuffled.slice(0, count);
+            
+            // Store selected question IDs for next time
+            localStorage.setItem('lastQuizSet', JSON.stringify(selected.map(q => q.id)));
+            
+            return selected.map(q => ({
+                ...q,
+                options: q.type === 'mcq' ? shuffleArray([...q.options]) : q.options
+            }));
+        }
+
+        // Format timestamp
+        function getTimestamp() {
+            return new Date().toLocaleString('en-GB', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+
+        // ============================================================================
+        // SCREEN MANAGEMENT
+        // ============================================================================
+        
+        function showScreen(screenId) {
+            document.querySelectorAll('[id$="-screen"]').forEach(screen => {
+                screen.classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        // ============================================================================
+        // STAFF DETAILS HANDLING
+        // ============================================================================
+        
+        document.getElementById('staff-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('staff-name').value.trim();
+            const id = document.getElementById('staff-id').value.trim();
+            const dept = document.getElementById('staff-dept').value.trim();
+            
+            const errorDiv = document.getElementById('staff-error');
+            
+            // Validation
+            if (!name) {
+                errorDiv.textContent = 'Please enter your full name.';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+            
+            if (!id) {
+                errorDiv.textContent = 'Please enter your staff ID.';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+            
+            // Store staff data
+            staffData = { name, id, department: dept };
+            
+            // Initialize quiz
+            initializeQuiz();
+        });
+
+        // ============================================================================
+        // QUIZ INITIALIZATION
+        // ============================================================================
+        
+        function initializeQuiz() {
+            // Select and shuffle questions
+            currentQuestions = selectRandomQuestions(15);
+            userAnswers = {};
+            quizStartTime = new Date();
+            
+            // Update UI
+            document.getElementById('total-questions').textContent = currentQuestions.length;
+            
+            // Render questions
+            renderQuestions();
+            
+            // Show quiz screen
+            showScreen('quiz-screen');
+            window.scrollTo(0, 0);
+        }
+
+        // ============================================================================
+        // QUIZ RENDERING
+        // ============================================================================
+        
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            currentQuestions.forEach((question, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'question-card';
+                questionCard.id = `question-${index}`;
+                
+                let optionsHTML = '';
+                
+                if (question.type === 'mcq') {
+                    // Find correct answer index in shuffled options
+                    const originalCorrectAnswer = QUESTION_BANK.find(q => q.id === question.id).options[QUESTION_BANK.find(q => q.id === question.id).correct];
+                    const correctIndex = question.options.indexOf(originalCorrectAnswer);
+                    
+                    // Store correct index in question object
+                    question.correctIndex = correctIndex;
+                    
+                    optionsHTML = question.options.map((option, optIndex) => `
+                        <label class="option" data-question="${index}" data-option="${optIndex}">
+                            <input type="radio" name="question-${index}" value="${optIndex}">
+                            <span>${option}</span>
+                        </label>
+                    `).join('');
+                } else {
+                    optionsHTML = `
+                        <label class="option" data-question="${index}" data-option="true">
+                            <input type="radio" name="question-${index}" value="true">
+                            <span>True</span>
+                        </label>
+                        <label class="option" data-question="${index}" data-option="false">
+                            <input type="radio" name="question-${index}" value="false">
+                            <span>False</span>
+                        </label>
+                    `;
+                }
+                
+                questionCard.innerHTML = `
+                    <span class="question-number">Question ${index + 1}</span>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options-container">
+                        ${optionsHTML}
+                    </div>
+                `;
+                
+                container.appendChild(questionCard);
+            });
+            
+            // Add click handlers to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionIndex = this.dataset.question;
+                    const input = this.querySelector('input[type="radio"]');
+                    input.checked = true;
+                    
+                    // Store answer
+                    userAnswers[questionIndex] = input.value;
+                    
+                    // Update UI
+                    document.querySelectorAll(`[data-question="${questionIndex}"]`).forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                    
+                    // Update progress
+                    updateProgress();
+                });
+            });
+        }
+
+        // ============================================================================
+        // PROGRESS TRACKING
+        // ============================================================================
+        
+        function updateProgress() {
+            const answered = Object.keys(userAnswers).length;
+            const total = currentQuestions.length;
+            const percentage = Math.round((answered / total) * 100);
+            
+            document.getElementById('current-question').textContent = answered;
+            document.getElementById('progress-percent').textContent = `${percentage}%`;
+            document.getElementById('progress-fill').style.width = `${percentage}%`;
+        }
+
+        // ============================================================================
+        // QUIZ SUBMISSION
+        // ============================================================================
+        
+        document.getElementById('submit-quiz').addEventListener('click', function() {
+            const answered = Object.keys(userAnswers).length;
+            const total = currentQuestions.length;
+            
+            if (answered < total) {
+                const proceed = confirm(`You have answered ${answered} out of ${total} questions. Do you want to submit anyway?`);
+                if (!proceed) return;
+            }
+            
+            calculateAndShowResults();
+        });
+
+        // ============================================================================
+        // RESULTS CALCULATION
+        // ============================================================================
+        
+        function calculateAndShowResults() {
+            let correctCount = 0;
+            const results = [];
+            
+            currentQuestions.forEach((question, index) => {
+                const userAnswer = userAnswers[index];
+                let isCorrect = false;
+                let correctAnswer = '';
+                
+                if (question.type === 'mcq') {
+                    correctAnswer = question.options[question.correctIndex];
+                    isCorrect = userAnswer !== undefined && parseInt(userAnswer) === question.correctIndex;
+                } else {
+                    correctAnswer = question.correct ? 'True' : 'False';
+                    isCorrect = userAnswer === String(question.correct);
+                }
+                
+                if (isCorrect) correctCount++;
+                
+                results.push({
+                    question: question.question,
+                    userAnswer: question.type === 'mcq' && userAnswer !== undefined 
+                        ? question.options[parseInt(userAnswer)] 
+                        : userAnswer || 'Not answered',
+                    correctAnswer: correctAnswer,
+                    isCorrect: isCorrect
+                });
+            });
+            
+            const score = correctCount;
+            const total = currentQuestions.length;
+            const percentage = Math.round((score / total) * 100);
+            const passed = percentage >= 80;
+            
+            displayResults(score, total, percentage, passed, results);
+            sendResultsEmail(score, total, percentage, passed, results);
+        }
+
+        // ============================================================================
+        // RESULTS DISPLAY
+        // ============================================================================
+        
+        function displayResults(score, total, percentage, passed, results) {
+            // Update header
+            const header = document.getElementById('results-header');
+            header.className = `results-header ${passed ? 'pass' : 'fail'}`;
+            
+            document.getElementById('pass-fail-badge').innerHTML = passed 
+                ? '<h2 style="font-size: 2rem; margin-bottom: 10px;">✅ PASS</h2>'
+                : '<h2 style="font-size: 2rem; margin-bottom: 10px;">❌ FAIL</h2>';
+            
+            document.getElementById('score-display').textContent = `${score}/${total}`;
+            document.getElementById('score-percentage').textContent = `${percentage}% - ${passed ? 'Congratulations!' : 'Pass mark is 80%'}`;
+            
+            // Staff info
+            const staffInfo = document.getElementById('staff-info-results');
+            staffInfo.innerHTML = `
+                <div class="staff-info-item">
+                    <strong>Name:</strong>
+                    <span>${staffData.name}</span>
+                </div>
+                <div class="staff-info-item">
+                    <strong>Staff ID:</strong>
+                    <span>${staffData.id}</span>
+                </div>
+                ${staffData.department ? `
+                <div class="staff-info-item">
+                    <strong>Department:</strong>
+                    <span>${staffData.department}</span>
+                </div>
+                ` : ''}
+                <div class="staff-info-item">
+                    <strong>Date & Time:</strong>
+                    <span>${getTimestamp()}</span>
+                </div>
+            `;
+            
+            // Review section
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = results.map((result, index) => `
+                <div class="review-question ${result.isCorrect ? 'correct' : 'incorrect'}">
+                    <strong>Q${index + 1}:</strong> ${result.question}<br>
+                    <div style="margin-top: 12px;">
+                        <span class="answer-label ${result.isCorrect ? 'correct' : 'incorrect'}">
+                            Your Answer
+                        </span>
+                        <span>${result.userAnswer}</span>
+                    </div>
+                    ${!result.isCorrect ? `
+                    <div style="margin-top: 8px;">
+                        <span class="answer-label correct">Correct Answer</span>
+                        <span>${result.correctAnswer}</span>
+                    </div>
+                    ` : ''}
+                </div>
+            `).join('');
+            
+            showScreen('results-screen');
+            window.scrollTo(0, 0);
+        }
+
+        // ============================================================================
+        // EMAIL SUBMISSION
+        // ============================================================================
+        
+        async function sendResultsEmail(score, total, percentage, passed, results) {
+            const emailStatus = document.getElementById('email-status');
+            emailStatus.className = 'hidden';
+            
+            if (DEMO_MODE || WEBHOOK_URL === 'YOUR_WEBHOOK_URL_HERE') {
+                emailStatus.className = 'success-message';
+                emailStatus.innerHTML = `
+                    <strong>⚠️ Demo Mode</strong><br>
+                    In production, results would be emailed to raghubabbar@live.com.<br>
+                    Please configure WEBHOOK_URL in the code.
+                `;
+                console.log('Quiz Results (Demo Mode):', {
+                    staffData,
+                    score,
+                    total,
+                    percentage,
+                    passed,
+                    timestamp: getTimestamp(),
+                    results
+                });
+                return;
+            }
+            
+            const payload = {
+                staffName: staffData.name,
+                staffId: staffData.id,
+                department: staffData.department,
+                score: score,
+                totalQuestions: total,
+                percentage: percentage,
+                passed: passed,
+                timestamp: getTimestamp(),
+                results: results
+            };
+            
+            try {
+                emailStatus.className = 'success-message';
+                emailStatus.textContent = '📧 Sending results...';
+                
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (response.ok) {
+                    emailStatus.className = 'success-message';
+                    emailStatus.innerHTML = `
+                        <strong>✅ Results Sent Successfully</strong><br>
+                        Your results have been emailed to the training administrator.
+                    `;
+                } else {
+                    throw new Error(`Server responded with status: ${response.status}`);
+                }
+            } catch (error) {
+                console.error('Email send error:', error);
+                emailStatus.className = 'error-message';
+                emailStatus.innerHTML = `
+                    <strong>❌ Email Delivery Failed</strong><br>
+                    Your results could not be sent automatically. Please contact the training administrator at raghubabbar@live.com and provide them with your score: ${score}/${total} (${percentage}%).
+                `;
+            }
+        }
+
+        // ============================================================================
+        // PDF DOWNLOAD
+        // ============================================================================
+        
+        document.getElementById('download-pdf').addEventListener('click', function() {
+            window.print();
+        });
+
+        // ============================================================================
+        // RETAKE QUIZ
+        // ============================================================================
+        
+        document.getElementById('retake-quiz').addEventListener('click', function() {
+            if (confirm('Are you sure you want to retake the quiz? This will generate a new set of questions.')) {
+                initializeQuiz();
+            }
+        });
+
+        // ============================================================================
+        // INITIALIZATION
+        // ============================================================================
+        
+        // Show staff details screen on load
+        showScreen('staff-details-screen');
+    </script>
+</body>
+</html>
